@@ -2,7 +2,7 @@
 it:
   hero:
     eyebrow: Web developer · ecommerce
-    title: Scrivo il codice che tiene in piedi un ecommerce, dal catalogo all'ultimo pacco spedito.
+    title: Metto in ordine codice e pacchi, il software che fa girare un ecommerce, dal catalogo all'ultima spedizione.
     lead: >-
       Lavoro soprattutto su Shopify: temi, app, Functions e integrazioni con
       ERP, PIM, CRM e analytics. Mi interessa la parte dove i sistemi si parlano
@@ -10,7 +10,7 @@ it:
       curata fino al dettaglio.
     cta: Scrivimi
     secondary: Punti di forza
-    note: Ogni cubo è un pacco da spedire. Passaci sopra col mouse e mettili in fila. Il magazzino ringrazia.
+    note: Ogni cubo è un pacco da spedire, ogni riga è il codice che lo fa partire. Passaci sopra col mouse e mettili in fila. Il magazzino ringrazia.
 
   services:
     id: competenze
@@ -163,7 +163,7 @@ it:
 en:
   hero:
     eyebrow: Web developer · ecommerce
-    title: I write the code that keeps an ecommerce running, from the catalog to the last parcel shipped.
+    title: I put code and parcels in order, the software that runs an ecommerce, from the catalog to the last shipment.
     lead: >-
       Mostly on Shopify: themes, apps, Functions and integrations with ERP, PIM,
       CRM and analytics. I care about the part where systems talk to each other
@@ -171,7 +171,7 @@ en:
       polished down to the detail.
     cta: Write to me
     secondary: Strengths
-    note: Every cube is a parcel to ship. Sweep your mouse over them and line them up. The warehouse thanks you.
+    note: Every cube is a parcel to ship, every line is the code that sends it. Sweep your mouse over them and line them up. The warehouse thanks you.
 
   services:
     id: skills

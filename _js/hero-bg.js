@@ -1,6 +1,6 @@
-// Hero background: a pit of yellow parcels seen from above. The pointer puts them in order.
+// Hero background: a pit of yellow parcels and stray lines of code seen from above. The pointer puts them in order.
 // Canvas 2D, no dependencies.
-import { reducedMotion, coarsePointer } from './lib/env.js';
+import { dpr, reducedMotion, coarsePointer } from './lib/env.js';
 import { fit, onResize, loopWhileVisible } from './lib/canvas.js';
 import { drawParcels } from './lib/parcel.js';
 
@@ -12,11 +12,13 @@ const SIZE = 24;      // cube face in CSS px
 const RADIUS = 150;   // pointer influence
 const CHAOS = 22;     // how far a messy parcel sits from its slot
 const BOUNCE = 0.8;    // how much speed a hit gives back; 0 = they just stop
+const CODE = 0.3;     // share of slots holding a snippet of code instead of a parcel
+const INK = ['#0f766e', '#a16207', '#525252', '#a3a3a3']; // ponytail: mirrors --accent-2, --accent-ink, --muted; the site has one theme
 const R = SIZE * 0.55; // collision radius, a disc around the square; 2R < CELL so the tidy grid never touches
 
 const mouse = { x: -1e4, y: -1e4 };
 let sweep = -1e4; // touch devices: rows above this line (canvas px) are ordered for good; scrolling pushes it down
-let cubes = [], cols = 0, w = 0, h = 0, t = 0;
+let cubes = [], parcels = [], snippets = [], cols = 0, w = 0, h = 0, t = 0;
 
 // Parcels lie scattered; the pointer tidies the ones it passes into a neat grid,
 // and they slowly slide back into the mess once it leaves.
@@ -29,9 +31,26 @@ function resize() {
       const c = { hx: x, hy: y, ox: (Math.random() - 0.5) * 2 * CHAOS, oy: (Math.random() - 0.5) * 2 * CHAOS,
                   oa: (Math.random() - 0.5) * 1.6, ph: Math.random() * 6.28, o: y < sweep ? 1 : 0, vx: 0, vy: 0 };
       c.x = x + c.ox; c.y = y + c.oy; c.a = c.oa;
+      if (Math.random() < CODE) c.code = snippet();
       cubes.push(c);
     }
   }
+  parcels = cubes.filter((c) => !c.code);
+  snippets = cubes.filter((c) => c.code);
+}
+
+// Two lines of code as coloured token bars: [x, y, width, colour] relative to the slot's centre.
+function snippet() {
+  const bars = [];
+  for (const y of [-4, 4]) {
+    let x = -SIZE * 0.75 + (Math.random() < 0.4 ? 6 : 0); // some lines indented
+    while (x < SIZE * 0.5) {
+      const bw = Math.min(4 + Math.random() * 12, SIZE * 0.75 - x);
+      bars.push([x, y - 2, bw, INK[(Math.random() * INK.length) | 0]]);
+      x += bw + 3;
+    }
+  }
+  return bars;
 }
 
 function step() {
@@ -77,7 +96,14 @@ function collide() {
   }
 }
 
-const draw = () => drawParcels(ctx, cubes, { size: SIZE, depth: 6, tape: 4 });
+function draw() {
+  drawParcels(ctx, parcels, { size: SIZE, depth: 6, tape: 4 });
+  for (const c of snippets) {
+    const cos = Math.cos(c.a) * dpr, sin = Math.sin(c.a) * dpr;
+    ctx.setTransform(cos, sin, -sin, cos, c.x * dpr, c.y * dpr);
+    for (const [x, y, bw, ink] of c.code) { ctx.fillStyle = ink; ctx.fillRect(x, y, bw, 4); }
+  }
+}
 
 function start() {
   if (coarsePointer) {
