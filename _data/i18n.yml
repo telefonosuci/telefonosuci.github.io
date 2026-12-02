@@ -2,7 +2,7 @@
 it:
   home: /
   nav:
-    - { name: Servizi, icon: services, url: "/#servizi" }
+    - { name: Competenze, icon: services, url: "/#competenze" }
     - { name: Integrazioni, icon: integrations, url: "/#integrazioni" }
     - { name: Lab, icon: lab, url: "/lab/" }
     - { name: Blog, icon: blog, url: "/blog/" }
@@ -53,7 +53,7 @@ it:
 en:
   home: /en/
   nav:
-    - { name: Services, icon: services, url: "/en/#services" }
+    - { name: Skills, icon: services, url: "/en/#skills" }
     - { name: Integrations, icon: integrations, url: "/en/#integrations" }
     - { name: Lab, icon: lab, url: "/en/lab/" }
     - { name: Blog, icon: blog, url: "/en/blog/" }

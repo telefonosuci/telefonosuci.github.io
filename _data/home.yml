@@ -1,56 +1,58 @@
 # Homepage content. Structure is in _includes/home.html; edit text here.
 it:
   hero:
-    eyebrow: Shopify Developer
-    title: Metti ordine nelle tue vendite online, dal caos del catalogo all'ultimo pacco spedito.
+    eyebrow: Web developer · ecommerce
+    title: Scrivo il codice che tiene in piedi un ecommerce, dal catalogo all'ultimo pacco spedito.
     lead: >-
-      Mi occupo di temi, app e integrazioni per Shopify e Shopify Plus.
-      Collegare il negozio ai sistemi che usa già (ERP, PIM, CRM, marketplace,
-      analytics), così smettono di litigare tra loro. E renderlo bello da
-      guardare, che non guasta.
-    cta: Parliamone
-    secondary: Cosa faccio
+      Lavoro soprattutto su Shopify: temi, app, Functions e integrazioni con
+      ERP, PIM, CRM e analytics. Mi interessa la parte dove i sistemi si parlano
+      e i dati devono arrivare giusti, e l'interfaccia che ci sta sopra,
+      curata fino al dettaglio.
+    cta: Scrivimi
+    secondary: Punti di forza
     note: Ogni cubo è un pacco da spedire. Passaci sopra col mouse e mettili in fila. Il magazzino ringrazia.
 
   services:
-    id: servizi
-    title: Cosa faccio
-    lead: Quattro competenze che di solito servono insieme, e che mi piace tenere unite.
+    id: competenze
+    title: Punti di forza
+    lead: Quattro aree in cui mi muovo bene, e che rendono di più quando stanno nella stessa testa.
     items:
       - icon: "⇄"
-        title: Flussi ecommerce
+        title: Dominio ecommerce
         text: >-
-          Prima dei pixel, i processi: catalogo e varianti, listini e prezzi B2B,
-          promozioni, checkout, pagamenti, spedizioni, resi e post-vendita.
-          Disegno il flusso dell'ordine end-to-end e trovo i punti dove si perdono
-          vendite o tempo. Spoiler: di solito è un file Excel.
+          Conosco i processi prima del codice: catalogo e varianti, listini e prezzi B2B,
+          promozioni, checkout, pagamenti, spedizioni, resi. Ragiono sul flusso
+          dell'ordine end-to-end, così il modello dati regge anche il caso strano
+          del terzo mese. Spoiler: il caso strano di solito è un file Excel.
       - icon: "◆"
-        title: Piattaforma Shopify
+        title: Shopify in profondità
         text: >-
-          Temi Online Store 2.0 su misura (Liquid, sezioni e blocchi), Shopify Plus,
+          Temi Online Store 2.0 (Liquid, sezioni e blocchi), Shopify Plus,
           Checkout Extensibility e Shopify Functions, metafield e metaobject,
-          Markets per multi-lingua e multi-valuta, app custom con Admin GraphQL API
-          e webhook, migrazioni da altre piattaforme senza lasciare cadaveri per strada.
+          Markets, app custom con Admin GraphQL API e webhook. So dove finisce
+          la configurazione e dove serve davvero codice, e migro dati senza
+          lasciare cadaveri per strada.
       - icon: "⛓"
-        title: Integrazioni tra sistemi
+        title: Integrazioni affidabili
         text: >-
-          Shopify al centro, i dati dove servono: ERP, PIM, CRM, marketplace e social,
-          strumenti di analytics. Sincronizzazioni robuste con code, retry,
-          idempotenza e log, perché un ordine perso costa più di un'integrazione fatta bene.
-          E perché "lo sistemo a mano il lunedì" non è un'architettura.
+          ERP, PIM, CRM, marketplace e analytics attorno a Shopify. Progetto le
+          sincronizzazioni pensando a cosa succede quando qualcosa fallisce:
+          code, retry, idempotenza, log leggibili. Un ordine perso costa più di
+          un'integrazione fatta bene, e "lo sistemo a mano il lunedì" non è un'architettura.
       - icon: "✦"
-        title: Esperienze visive
+        title: Frontend e grafica
         text: >-
-          Tecniche grafiche avanzate, 3D di prodotto, configuratori e animazioni
-          che fanno ricordare il brand. Belle, ma non al prezzo di una pagina
-          che carica in otto secondi: i Core Web Vitals vengono prima dell'effetto wow.
+          React, canvas, WebGL, animazioni e 3D: mi piace la grafica che si fa
+          ricordare. Ma la misuro: progressive enhancement, accessibilità e
+          Core Web Vitals vengono prima dell'effetto wow, e una pagina deve
+          funzionare anche a JavaScript spento.
 
   flow:
     title: Il viaggio di un ordine
     lead: >-
       Ogni negozio è una catena di sistemi, e una catena si rompe sempre
-      nell'anello che nessuno guarda. Questo è il flusso tipico che progetto e
-      integro: ogni passaggio è un punto dove i dati devono arrivare corretti e in tempo.
+      nell'anello che nessuno guarda. Questo è il flusso su cui lavoro più spesso:
+      ogni passaggio è un punto dove i dati devono arrivare corretti e in tempo.
     steps:
       - title: Catalogo
         text: Schede prodotto, attributi e media arrivano dal PIM.
@@ -78,9 +80,10 @@ it:
     id: integrazioni
     title: Integrazioni
     lead: >-
-      Esempi delle famiglie di sistemi che collego a Shopify: via app pubbliche
+      Le famiglie di sistemi con cui ho collegato Shopify: via app pubbliche
       quando bastano, via middleware o app custom quando servono regole su misura.
-      Se un'app da 9 $/mese risolve, meglio quella.
+      Se un'app da 9 $/mese risolve, preferisco quella: il codice migliore è quello
+      che non devo mantenere.
     groups:
       - title: ERP e gestionali
         items: [SAP, Microsoft Dynamics, Odoo, gestionali italiani]
@@ -111,16 +114,16 @@ it:
           ]
 
   process:
-    title: Il mio metodo
+    title: Come lavoro
     steps:
-      - title: Analisi
-        text: Capisco obiettivi, processi e sistemi esistenti, anche quelli di cui nessuno ricorda la password. Ne esce una mappa dei flussi e delle priorità.
-      - title: Progetto
-        text: Architettura e integrazioni decise prima di scrivere codice. Niente sorprese a metà strada.
-      - title: Sviluppo
-        text: Rilasci incrementali su staging, codice versionato e documentato. Il venerdì pomeriggio non si va in produzione.
-      - title: Go-live e supporto
-        text: Lancio monitorato, documentazione e miglioramento continuo. Il progetto non finisce il giorno del lancio.
+      - title: Prima capire
+        text: Leggo i flussi e i dati prima del codice, compresi i sistemi di cui nessuno ricorda la password. Se il problema non è chiaro, la soluzione non lo sarà.
+      - title: Decidere per iscritto
+        text: Architettura, trade-off e alternative scartate finiscono in un documento breve. Chi arriva dopo, me compreso, deve capire il perché.
+      - title: Piccoli passi verificabili
+        text: Rilasci incrementali, staging, review e test dove il rischio è alto. Semplice prima di furbo. Il venerdì pomeriggio non si va in produzione.
+      - title: Osservare in produzione
+        text: Log, alert e metriche per accorgermi dei problemi prima degli utenti. Il lavoro non finisce al merge.
 
   lab:
     title: Lab grafico
@@ -133,12 +136,12 @@ it:
     title: Chi sono
     text: >-
       Sono Suci, sviluppatore web con la fissa del dettaglio.
-      Unisco la parte meno visibile dell'ecommerce (dati, processi, integrazioni)
-      con la cura dell'interfaccia e della grafica. Questo sito è il mio
-      laboratorio: qui raccolgo esperimenti, appunti e quello che imparo sul campo.
-      Sono specializzato in ecommerce e CMS, ma non solo: oltre a Shopify lavoro
-      con WordPress e Strapi, ho competenze avanzate di frontend, in particolare con React,
-      e sviluppo agenti AI e integrazioni con piattaforme di messaggistica.
+      Mi piace stare a cavallo tra la parte meno visibile dell'ecommerce
+      (dati, processi, integrazioni) e quella che si vede (interfaccia e grafica).
+      Oltre a Shopify lavoro con WordPress e Strapi, scrivo molto React e
+      sviluppo agenti AI e integrazioni con piattaforme di messaggistica.
+      Questo sito è il mio laboratorio: esperimenti, appunti e quello che
+      imparo sul campo, scritto per non risolvere due volte lo stesso problema.
     motto:
       text: In Okinawa, programming is a serious thing.
       cite: Mr. Miyagi
@@ -148,8 +151,8 @@ it:
         dato sbagliato non fanno ridere nessuno. Leggerezza nei modi, rigore nel lavoro.
 
   contact:
-    title: Parliamo di Shopify?
-    text: Una domanda tecnica, un'idea da confrontare, un'integrazione che non torna. Scrivimi, rispondo volentieri. Con onestà, anche quando la risposta è "non ti serve".
+    title: Due chiacchiere tecniche?
+    text: Una domanda su un articolo, un esperimento del lab, un problema di integrazione su cui ragionare insieme. Scrivimi, rispondo volentieri, anche quando la risposta è "non ti serve".
     cta: Scrivimi
 
   banner:
@@ -159,57 +162,58 @@ it:
 
 en:
   hero:
-    eyebrow: Shopify Developer
-    title: Bring order to your online sales, from catalog chaos to the last parcel shipped.
+    eyebrow: Web developer · ecommerce
+    title: I write the code that keeps an ecommerce running, from the catalog to the last parcel shipped.
     lead: >-
-      I work on themes, apps and integrations for Shopify and Shopify Plus.
-      Connecting a store to the systems it already uses (ERP, PIM, CRM,
-      marketplaces, analytics) so they stop arguing with each other. And making
-      it look good, which never hurts.
-    cta: Let's talk
-    secondary: What I do
+      Mostly on Shopify: themes, apps, Functions and integrations with ERP, PIM,
+      CRM and analytics. I care about the part where systems talk to each other
+      and data has to arrive right, and about the interface on top of it,
+      polished down to the detail.
+    cta: Write to me
+    secondary: Strengths
     note: Every cube is a parcel to ship. Sweep your mouse over them and line them up. The warehouse thanks you.
 
   services:
-    id: services
-    title: What I do
-    lead: Four skills that are usually needed together, and that I like to keep together.
+    id: skills
+    title: Strengths
+    lead: Four areas I'm comfortable in, and that pay off most when they live in the same head.
     items:
       - icon: "⇄"
-        title: Ecommerce flows
+        title: Ecommerce domain
         text: >-
-          Processes before pixels: catalog and variants, price lists and B2B pricing,
-          promotions, checkout, payments, shipping, returns and after-sales.
-          I map the order flow end-to-end and find where sales or time get lost.
-          Spoiler: it's usually a spreadsheet.
+          I know the processes before the code: catalog and variants, price lists and
+          B2B pricing, promotions, checkout, payments, shipping, returns. I reason about
+          the order flow end-to-end, so the data model survives the odd case that
+          shows up in month three. Spoiler: the odd case is usually a spreadsheet.
       - icon: "◆"
-        title: Shopify platform
+        title: Shopify in depth
         text: >-
-          Custom Online Store 2.0 themes (Liquid, sections and blocks), Shopify Plus,
+          Online Store 2.0 themes (Liquid, sections and blocks), Shopify Plus,
           Checkout Extensibility and Shopify Functions, metafields and metaobjects,
-          Markets for multi-language and multi-currency, custom apps with the
-          Admin GraphQL API and webhooks, migrations from other platforms without
+          Markets, custom apps with the Admin GraphQL API and webhooks. I know where
+          configuration ends and real code is needed, and I migrate data without
           leaving bodies along the way.
       - icon: "⛓"
-        title: System integrations
+        title: Reliable integrations
         text: >-
-          Shopify at the center, data where it's needed: ERP, PIM, CRM, marketplaces
-          and social, analytics tools. Robust syncs with queues, retries,
-          idempotency and logging, because a lost order costs more than a well-built integration.
-          And because "I'll fix it by hand on Monday" is not an architecture.
+          ERP, PIM, CRM, marketplaces and analytics around Shopify. I design syncs
+          around what happens when something fails: queues, retries, idempotency,
+          readable logs. A lost order costs more than a well-built integration,
+          and "I'll fix it by hand on Monday" is not an architecture.
       - icon: "✦"
-        title: Visual experiences
+        title: Frontend and graphics
         text: >-
-          Advanced graphics techniques, product 3D, configurators and animations
-          that make the brand stick. Beautiful, but not at the cost of a page
-          that takes eight seconds to load: Core Web Vitals come before the wow effect.
+          React, canvas, WebGL, animation and 3D: I like graphics that stick.
+          But I measure them: progressive enhancement, accessibility and
+          Core Web Vitals come before the wow effect, and a page has to work
+          with JavaScript turned off.
 
   flow:
     title: The journey of an order
     lead: >-
       Every store is a chain of systems, and a chain always breaks at the link
-      nobody is watching. This is the typical flow I design and integrate: each
-      step is a place where data must arrive correct and on time.
+      nobody is watching. This is the flow I work on most often: each step is
+      a place where data must arrive correct and on time.
     steps:
       - title: Catalog
         text: Product data, attributes and media come from the PIM.
@@ -237,9 +241,10 @@ en:
     id: integrations
     title: Integrations
     lead: >-
-      Examples of the system families I connect to Shopify: through public apps
-      when they're enough, through middleware or custom apps when you need your own rules.
-      If a $9/month app does the job, that's the better choice.
+      The system families I've connected to Shopify: through public apps when
+      they're enough, through middleware or custom apps when the rules are custom.
+      If a $9/month app does the job, I'd rather use it: the best code is the code
+      I don't have to maintain.
     groups:
       - title: ERP and back office
         items: [SAP, Microsoft Dynamics, Odoo, Italian ERPs]
@@ -270,16 +275,16 @@ en:
           ]
 
   process:
-    title: My approach
+    title: How I work
     steps:
-      - title: Discovery
-        text: I learn your goals, processes and existing systems, including the ones nobody remembers the password for. The output is a map of flows and priorities.
-      - title: Design
-        text: Architecture and integrations settled before writing code. No surprises halfway through.
-      - title: Build
-        text: Incremental releases on staging, versioned and documented code. We don't deploy on Friday afternoon.
-      - title: Launch and support
-        text: Monitored go-live, documentation and continuous improvement. The project doesn't end on launch day.
+      - title: Understand first
+        text: I read the flows and the data before the code, including the systems nobody remembers the password for. If the problem isn't clear, the solution won't be either.
+      - title: Decide in writing
+        text: Architecture, trade-offs and rejected options go into a short document. Whoever comes next, me included, needs to understand the why.
+      - title: Small, verifiable steps
+        text: Incremental releases, staging, review and tests where the risk is high. Simple before clever. No deploys on Friday afternoon.
+      - title: Watch production
+        text: Logs, alerts and metrics so I notice problems before users do. The work doesn't end at the merge.
 
   lab:
     title: Graphics lab
@@ -291,13 +296,13 @@ en:
   about:
     title: About me
     text: >-
-      I'm Suci, a web developer obsessed with details. I combine the
-      less visible side of ecommerce (data, processes, integrations) with care
-      for interface and graphics. This site is my lab: experiments, notes and
-      what I learn in the field.
-      I specialize in ecommerce and CMS, but not only: beyond Shopify I work
-      with WordPress and Strapi, I have advanced frontend skills, especially with React,
-      and I build AI agents and integrations with messaging platforms.
+      I'm Suci, a web developer obsessed with details. I like sitting between
+      the less visible side of ecommerce (data, processes, integrations) and
+      the visible one (interface and graphics). Beyond Shopify I work with
+      WordPress and Strapi, write a lot of React, and build AI agents and
+      integrations with messaging platforms. This site is my lab: experiments,
+      notes and what I learn in the field, written so I never solve the same
+      problem twice.
     motto:
       text: In Okinawa, programming is a serious thing.
       cite: Mr. Miyagi
@@ -307,8 +312,8 @@ en:
         stuck checkout or bad data aren't funny to anyone. Light in manner, rigorous in work.
 
   contact:
-    title: Let's talk Shopify?
-    text: A technical question, an idea to bounce around, an integration that doesn't add up. Write to me, I'm happy to reply. Honestly, even when the answer is "you don't need it".
+    title: Up for a technical chat?
+    text: A question about a post, a lab experiment, an integration problem worth thinking through together. Write to me, I'm happy to reply, even when the answer is "you don't need it".
     cta: Write to me
 
   banner:

@@ -1,7 +1,7 @@
-title: SUCI · Shopify Developer
+title: SUCI.DEV
 description: >-
-  Sviluppatore Shopify: temi, app, flussi ecommerce e integrazioni
-  con ERP, PIM, CRM, social e analytics. Esperienze visive curate.
+  Sviluppatore web: Shopify, integrazioni ecommerce con ERP, PIM, CRM
+  e analytics, frontend e grafica interattiva. Appunti tecnici ed esperimenti.
 url: https://telefonosuci.github.io
 baseurl: ""
 lang: it
@@ -13,7 +13,7 @@ webmaster_verifications:
 
 suci:
   name: SUCI
-  tagline: Shopify Developer · ecommerce, integrazioni, grafica
+  tagline: Web Developer · ecommerce, integrazioni, grafica
   # Partita IVA: vuota = non mostrata (prestazione occasionale con ritenuta). Se la apri, compilala: diventa obbligatoria e comparirà in footer e privacy.
   vat: ""
   date_format: "%d/%m/%Y"

@@ -1,0 +1,27 @@
+{%- if page.lang == 'en' -%}
+{%- assign l = "Tag Manager account;one per company or client|Web container;GTM-XXXXXXX, one per site|Google tag;fires on every page" | split: "|" -%}
+{%- assign r = "Analytics account;one or more properties|GA4 property;reports, key events, users|Web stream;measurement ID G-XXXXXXX" | split: "|" -%}
+{%- assign cap = "Two separate hierarchies. No admin setting links them: the only bridge is the measurement ID of the stream, written in the Google tag inside the container." -%}
+{%- assign title = "Diagram: on the left the Tag Manager account contains the web container, which contains the Google tag; on the right the Analytics account contains the GA4 property, which contains the web stream; the Google tag sends events to the stream through its measurement ID" -%}
+{%- else -%}
+{%- assign l = "Account Tag Manager;uno per azienda o cliente|Container web;GTM-XXXXXXX, uno per sito|Tag Google;parte su ogni pagina" | split: "|" -%}
+{%- assign r = "Account Analytics;una o più proprietà|Proprietà GA4;report, eventi chiave, utenti|Stream web;ID di misurazione G-XXXXXXX" | split: "|" -%}
+{%- assign cap = "Due gerarchie separate. Nessuna impostazione le collega: l'unico ponte è l'ID di misurazione dello stream, scritto nel tag Google dentro il container." -%}
+{%- assign title = "Diagramma: a sinistra l'account Tag Manager contiene il container web, che contiene il tag Google; a destra l'account Analytics contiene la proprietà GA4, che contiene lo stream web; il tag Google invia gli eventi allo stream tramite l'ID di misurazione" -%}
+{%- endif -%}
+<figure class="diagram">
+<svg viewBox="0 0 640 335" role="img" aria-label="{{ title }}">
+<defs><marker id="mh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+{%- for c in l %}{% assign p = c | split: ";" %}{% assign y = forloop.index0 | times: 130 | plus: 1 %}
+<g{% if forloop.last %} class="diagram__hl"{% endif %}><rect x="10" y="{{ y }}" width="260" height="72" rx="12"/><text x="140" y="{{ y | plus: 31 }}">{{ p[0] }}</text><text class="diagram__sub" x="140" y="{{ y | plus: 55 }}">{{ p[1] }}</text></g>
+{%- endfor %}
+{%- for c in r %}{% assign p = c | split: ";" %}{% assign y = forloop.index0 | times: 130 | plus: 1 %}
+<g{% if forloop.last %} class="diagram__hl"{% endif %}><rect x="370" y="{{ y }}" width="260" height="72" rx="12"/><text x="500" y="{{ y | plus: 31 }}">{{ p[0] }}</text><text class="diagram__sub" x="500" y="{{ y | plus: 55 }}">{{ p[1] }}</text></g>
+{%- endfor %}
+<path class="diagram__line" d="M140 75 V127" marker-end="url(#mh)"/><path class="diagram__line" d="M140 205 V257" marker-end="url(#mh)"/>
+<path class="diagram__line" d="M500 75 V127" marker-end="url(#mh)"/><path class="diagram__line" d="M500 205 V257" marker-end="url(#mh)"/>
+<path class="diagram__line" d="M272 297 H366" marker-end="url(#mh)"/>
+<text class="diagram__tag" x="319" y="285">G-…</text>
+</svg>
+<figcaption>{{ cap }}</figcaption>
+</figure>

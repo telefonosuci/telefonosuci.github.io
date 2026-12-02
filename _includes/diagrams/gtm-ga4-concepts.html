@@ -1,0 +1,34 @@
+{%- if page.lang == 'en' -%}
+{%- assign rows = "Event;page view, click, dataLayer push|Trigger;when: event type + conditions|Tag;what: GA4 event with its parameters|GA4 stream;receives and records the event" | split: "|" -%}
+{%- assign vars = "Variables|URL, click text|dataLayer values|constants" | split: "|" -%}
+{%- assign t1 = "filters" -%}{%- assign t2 = "fills" -%}
+{%- assign cap = "The trigger decides when, the tag decides what. Variables supply values to both: to the trigger for its conditions, to the tag for its parameters." -%}
+{%- assign title = "Diagram: an event reaches the trigger, which fires the tag, which sends the event to the GA4 stream; variables feed the trigger conditions and the tag parameters" -%}
+{%- else -%}
+{%- assign rows = "Evento;page view, clic, push nel dataLayer|Trigger;quando: tipo di evento + condizioni|Tag;cosa: evento GA4 con i suoi parametri|Stream GA4;riceve e registra l'evento" | split: "|" -%}
+{%- assign vars = "Variabili|URL, testo del clic|valori del dataLayer|costanti" | split: "|" -%}
+{%- assign t1 = "filtra" -%}{%- assign t2 = "riempie" -%}
+{%- assign cap = "Il trigger decide quando, il tag decide cosa. Le variabili forniscono i valori a entrambi: al trigger per le condizioni, al tag per i parametri." -%}
+{%- assign title = "Diagramma: un evento arriva al trigger, che attiva il tag, che invia l'evento allo stream GA4; le variabili alimentano le condizioni del trigger e i parametri del tag" -%}
+{%- endif -%}
+<figure class="diagram">
+<svg viewBox="0 0 640 465" role="img" aria-label="{{ title }}">
+<defs><marker id="mk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+{%- for c in rows %}{% assign p = c | split: ";" %}{% assign y = forloop.index0 | times: 130 | plus: 1 %}
+<g{% if forloop.index == 3 %} class="diagram__hl"{% endif %}><rect x="10" y="{{ y }}" width="400" height="72" rx="12"/><text x="210" y="{{ y | plus: 31 }}">{{ p[0] }}</text><text class="diagram__sub" x="210" y="{{ y | plus: 55 }}">{{ p[1] }}</text></g>
+{%- unless forloop.last %}
+<path class="diagram__line" d="M210 {{ y | plus: 74 }} V{{ y | plus: 126 }}" marker-end="url(#mk)"/>
+{%- endunless %}
+{%- endfor %}
+<rect x="470" y="131" width="160" height="202" rx="12"/>
+<text x="550" y="200">{{ vars[0] }}</text>
+<text class="diagram__sub" x="550" y="232">{{ vars[1] }}</text>
+<text class="diagram__sub" x="550" y="256">{{ vars[2] }}</text>
+<text class="diagram__sub" x="550" y="280">{{ vars[3] }}</text>
+<path class="diagram__line" d="M468 167 H414" marker-end="url(#mk)"/>
+<path class="diagram__line" d="M468 297 H414" marker-end="url(#mk)"/>
+<text class="diagram__tag" x="441" y="157">{{ t1 }}</text>
+<text class="diagram__tag" x="441" y="287">{{ t2 }}</text>
+</svg>
+<figcaption>{{ cap }}</figcaption>
+</figure>

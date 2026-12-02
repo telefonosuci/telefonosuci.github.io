@@ -1,0 +1,24 @@
+{%- if page.lang == 'en' -%}
+{%- assign rows = "Page;the user submits the contact form|dataLayer;event: 'generate_lead', form_id: 'contact'|GTM container;Custom Event trigger → GA4 Event tag|/g/collect request;en=generate_lead, ep.form_id, cid from the _ga cookie|GA4 property;realtime, DebugView, reports after 24–48 hours" | split: "|" -%}
+{%- assign tags = "push|event|send|G-…" | split: "|" -%}
+{%- assign cap = "The journey of one event. The site describes what happened, GTM decides what to send, GA4 receives, processes and reports." -%}
+{%- assign title = "Diagram: the user submits a form; the site pushes a generate_lead event into the dataLayer; in the GTM container a Custom Event trigger fires a GA4 Event tag; the browser sends a request to /g/collect with the client ID from the _ga cookie; the GA4 property shows the event in realtime and later in reports" -%}
+{%- else -%}
+{%- assign rows = "Pagina;l'utente invia il modulo contatti|dataLayer;event: 'generate_lead', form_id: 'contatti'|Container GTM;trigger Evento personalizzato → tag Evento GA4|Richiesta /g/collect;en=generate_lead, ep.form_id, cid dal cookie _ga|Proprietà GA4;tempo reale, DebugView, report dopo 24–48 ore" | split: "|" -%}
+{%- assign tags = "push|event|invio|G-…" | split: "|" -%}
+{%- assign cap = "Il percorso di un evento. Il sito descrive cosa è successo, GTM decide cosa inviare, GA4 riceve, elabora e mostra." -%}
+{%- assign title = "Diagramma: l'utente invia un modulo; il sito inserisce un evento generate_lead nel dataLayer; nel container GTM un trigger Evento personalizzato attiva un tag Evento GA4; il browser invia una richiesta a /g/collect con il client ID del cookie _ga; la proprietà GA4 mostra l'evento in tempo reale e poi nei report" -%}
+{%- endif -%}
+<figure class="diagram">
+<svg viewBox="0 0 640 595" role="img" aria-label="{{ title }}">
+<defs><marker id="mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+{%- for c in rows %}{% assign p = c | split: ";" %}{% assign y = forloop.index0 | times: 130 | plus: 1 %}
+<g{% if forloop.index == 3 %} class="diagram__hl"{% endif %}><rect x="80" y="{{ y }}" width="480" height="72" rx="12"/><text x="320" y="{{ y | plus: 31 }}">{{ p[0] }}</text><text class="diagram__sub" x="320" y="{{ y | plus: 55 }}">{{ p[1] }}</text></g>
+{%- unless forloop.last %}
+<path class="diagram__line" d="M320 {{ y | plus: 74 }} V{{ y | plus: 126 }}" marker-end="url(#mf)"/>
+<text class="diagram__tag" x="370" y="{{ y | plus: 106 }}">{{ tags[forloop.index0] }}</text>
+{%- endunless %}
+{%- endfor %}
+</svg>
+<figcaption>{{ cap }}</figcaption>
+</figure>

@@ -1,0 +1,41 @@
+{%- if page.lang == 'en' -%}
+{%- assign init = "Consent Initialization;consent default: all denied" | split: ";" -%}
+{%- assign cmp = "CMP banner;the user chooses" | split: ";" -%}
+{%- assign yes = "Accept;consent update: granted" | split: ";" -%}
+{%- assign no = "Reject;consent stays denied" | split: ";" -%}
+{%- assign ck = "_ga and _ga_* cookies;full hits, user recognised" | split: ";" -%}
+{%- assign nock = "No cookies;pings without IDs (advanced mode)" | split: ";" -%}
+{%- assign ga = "GA4 property;observed data + modelled data" | split: ";" -%}
+{%- assign cap = "Consent Mode in advanced mode. In basic mode the right branch does not exist: without consent the tags do not load and nothing reaches GA4." -%}
+{%- assign title = "Diagram: at Consent Initialization the default is denied; the CMP banner asks the user; on accept the update grants consent and GA4 sets the _ga cookies and sends full hits; on reject consent stays denied and in advanced mode only cookieless pings are sent; GA4 combines observed and modelled data" -%}
+{%- else -%}
+{%- assign init = "Consent Initialization;consent default: tutto denied" | split: ";" -%}
+{%- assign cmp = "Banner del CMP;l'utente sceglie" | split: ";" -%}
+{%- assign yes = "Accetta;consent update: granted" | split: ";" -%}
+{%- assign no = "Rifiuta;il consenso resta denied" | split: ";" -%}
+{%- assign ck = "Cookie _ga e _ga_*;hit completi, utente riconosciuto" | split: ";" -%}
+{%- assign nock = "Nessun cookie;ping senza ID (modalità avanzata)" | split: ";" -%}
+{%- assign ga = "Proprietà GA4;dati osservati + dati modellati" | split: ";" -%}
+{%- assign cap = "Consent Mode in modalità avanzata. In modalità base il ramo di destra non esiste: senza consenso i tag non si caricano e a GA4 non arriva nulla." -%}
+{%- assign title = "Diagramma: al Consent Initialization il default è denied; il banner del CMP chiede all'utente; se accetta l'update concede il consenso e GA4 imposta i cookie _ga e invia hit completi; se rifiuta il consenso resta denied e in modalità avanzata partono solo ping senza cookie; GA4 unisce dati osservati e modellati" -%}
+{%- endif -%}
+<figure class="diagram">
+<svg viewBox="0 0 640 595" role="img" aria-label="{{ title }}">
+<defs><marker id="ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="110" y="1" width="420" height="72" rx="12"/><text x="320" y="32">{{ init[0] }}</text><text class="diagram__sub" x="320" y="56">{{ init[1] }}</text>
+<path class="diagram__line" d="M320 75 V127" marker-end="url(#ms)"/>
+<rect x="110" y="131" width="420" height="72" rx="12"/><text x="320" y="162">{{ cmp[0] }}</text><text class="diagram__sub" x="320" y="186">{{ cmp[1] }}</text>
+<path class="diagram__line" d="M320 205 V232 H160 V257" marker-end="url(#ms)"/>
+<path class="diagram__line" d="M320 232 H480 V257" marker-end="url(#ms)"/>
+<rect x="10" y="261" width="300" height="72" rx="12"/><text x="160" y="292">{{ yes[0] }}</text><text class="diagram__sub" x="160" y="316">{{ yes[1] }}</text>
+<rect x="330" y="261" width="300" height="72" rx="12"/><text x="480" y="292">{{ no[0] }}</text><text class="diagram__sub" x="480" y="316">{{ no[1] }}</text>
+<path class="diagram__line" d="M160 335 V387" marker-end="url(#ms)"/>
+<path class="diagram__line" d="M480 335 V387" marker-end="url(#ms)"/>
+<g class="diagram__hl"><rect x="10" y="391" width="300" height="72" rx="12"/><text x="160" y="422">{{ ck[0] }}</text><text class="diagram__sub" x="160" y="446">{{ ck[1] }}</text></g>
+<rect x="330" y="391" width="300" height="72" rx="12"/><text x="480" y="422">{{ nock[0] }}</text><text class="diagram__sub" x="480" y="446">{{ nock[1] }}</text>
+<path class="diagram__line" d="M160 465 V492 H320 V517" marker-end="url(#ms)"/>
+<path class="diagram__line diagram__line--dash" d="M480 465 V492 H320"/>
+<rect x="110" y="521" width="420" height="72" rx="12"/><text x="320" y="552">{{ ga[0] }}</text><text class="diagram__sub" x="320" y="576">{{ ga[1] }}</text>
+</svg>
+<figcaption>{{ cap }}</figcaption>
+</figure>
